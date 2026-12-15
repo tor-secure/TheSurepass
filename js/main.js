@@ -1,5 +1,8 @@
 $(document).ready(function(){
 
+     document.querySelectorAll('.copyright-year').forEach(function (el) {
+        el.textContent = new Date().getFullYear();
+     });
      $('.fa-bars').click(function(){
         $(this).toggleClass('fa-times');
         $('.navbar').toggleClass('nav-toggle');
