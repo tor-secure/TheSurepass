@@ -1,0 +1,45 @@
+# The SurePass — Apache / LiteSpeed configuration
+# The repository root is the published web root. Keep this file in sync with
+# any host-level (Cloudflare) rules.
+
+Options -Indexes
+DirectoryIndex index.html
+
+# Return a real 404 for unknown paths instead of the homepage.
+ErrorDocument 404 /404.html
+
+# Old duplicate homepage URL -> homepage.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^about/?$ / [R=301,L]
+</IfModule>
+
+# Browser hardening.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# Do not expose repository or library source files.
+<FilesMatch "^(README\.md|package\.json|package-lock\.json|\.env|\.git.*)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<FilesMatch "\.php$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
