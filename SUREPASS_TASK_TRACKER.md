@@ -2,16 +2,16 @@
 
 **Site audited:** https://thesurepass.com  
 **Repository:** `tor-secure/TheSurepass`  
-**Branch inspected:** `Thabsheera-dev` at commit `7ef2a4e` (`branchselector logo update`)  
-**Workplan:** `Thabsheera_SEO_Workplan_With_Blogs_12-19_Dec_2026.pdf` — page 7 (`thesurepass.com`) plus page 2 standards and page 12 blog rules  
+**Branch inspected:** `Thabsheera-dev` at commit `d08cf04` (`Structured data, social metadata and brand consistency`), with additional local edits
+**Workplan:** `docs/Thabsheera_SEO_Workplan_With_Blogs_12-19_Dec_2026.pdf` — page 7 (`thesurepass.com`) plus page 2 standards and page 12 blog rules
 **Tracker date:** 15 December 2026  
 **Owner:** Thabsheera  
 **Hard deadline:** 19 December 2026  
 **Scope:** `thesurepass.com` only. The workplan covers eight domains; this tracker covers only site 07.
 
-> **Read-only compliance:** No website code, CSS, JavaScript, images, robots file or sitemap was modified while producing this tracker. No packages were installed. The only files created during this review are `SUREPASS_AUDIT.md` and this tracker. The existing untracked, empty `package-lock.json` was left untouched.
+> **Current-state warning:** This tracker was initially written against an older repository state. The source and live site were rechecked on 15 December 2026; use the current reconciliation in §2.1, not the historical scorecard or stale evidence in the task tables below.
 >
-> **Verification rule applied:** a task is marked Completed only where the required output is present and was inspected. A task is marked Pending where the required output is absent. Nothing below is assumed from the workplan or from previous reports.
+> **Change handling:** Source edits are present locally and remain uncommitted. No commit or push will be made. Do not treat the handover checklist's commit/push item as authorized.
 
 ---
 
@@ -26,13 +26,28 @@
 | ➖ N/A | Verified as not applicable to this site under the workplan. |
 | ❌ Failed | Acceptance criterion is currently not met. |
 
-**Important distinction:** the 12 December workplan day was an audit/review day. Several audit tasks are genuinely completed even though every defect they found is still live. Conversely, none of the 14 December technical fixes have been implemented.
+**Important distinction:** the workplan's audit/review day and implementation days are separate. Repository changes can be complete locally while the live deployment still has the corresponding defect.
 
 ---
 
 ## 2. Executive summary
 
-### 2.1 Completion scorecard
+### 2.1 Current-state reconciliation (15 December 2026)
+
+| Area | Current status | Evidence / next action |
+|---|---|---|
+| Local technical SEO files | Present | Root `robots.txt`, `sitemap.xml`, `404.html` and Apache/LiteSpeed `.htaccess` exist. Sitemap and crawler files contain the expected canonical URLs and sitemap reference. |
+| Local on-page SEO | Implemented | Homepage and privacy page have unique titles, descriptions, canonicals and social metadata. Homepage has a location/service H1. Both JSON-LD blocks parse as JSON; the homepage includes a service graph. |
+| Local accessibility/performance edits | Partially implemented | Images have alt text and sizing (one missing size was fixed); the contact form has labels/autocomplete; motion-reduction and focus styles exist. This session also fixed the duplicate section ID, duplicate back-to-top link, broken appointment destination, and guarded carousel initialization when its plugin is absent. |
+| Live crawlability/routing | **Failing; host access needed** | Read-only checks returned `200 text/html` for `/robots.txt`, `/sitemap.xml`, `/about`, and a nonexistent URL. The local `.htaccess` rules are not reflected by the live responses. Confirm the origin/deployment and Cloudflare rules, deploy the right configuration, then recheck response codes and content types. |
+| Live assets / schema image URLs | **Unverified/failing at edge** | Live logo and OG image URLs currently return `200 text/html`, not image content. Verify the deployed asset bundle and remove any catch-all rewrite that serves the homepage for asset paths. |
+| Forms and external actions | Partial / approval required | Labels/autocomplete are present. The form endpoint still uses a personal inbox; submission was not tested. Obtain an approved role-based endpoint and approval for consent/thank-you behavior before changing or submitting the form. |
+| Measurement and indexing | Blocked | No saved Lighthouse/PageSpeed baseline or Search Console verification/submission is available. Use PSI UI or an authorized local run and submit the sitemap only with property-owner authorization. |
+| SurePass blog | N/A | The supplied PDF says no dedicated SurePass blog was found and assigns no SurePass blog publishing. Do not create or publish posts for this domain. |
+
+The initial scorecard below is a **historical audit snapshot**, not the current completion count.
+
+### 2.2 Historical scorecard (superseded)
 
 | Workplan day | Tasks | ✅ | 🟡 | ⛔ | 🚫 | ➖ / ❌ | Overall |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -48,7 +63,7 @@
 | Acceptance targets | 3 | 0 | 0 | 0 | 2 | 1 ❌ | Not met |
 | **Total** | **56** | **7** | **17** | **24** | **5** | **3** | **13% fully complete; no SEO fix shipped** |
 
-### 2.2 What is actually complete
+### 2.3 What was complete at the initial audit
 
 Only review/verification tasks are complete:
 
@@ -60,7 +75,7 @@ Only review/verification tasks are complete:
 6. **G1** — The live site was re-crawled and status codes were recorded.
 7. **I1** — Blog navigation and CMS were verified: no on-domain blog exists.
 
-### 2.3 What is not complete
+### 2.4 What was not complete at the initial audit
 
 - **0 of 6 P0 indexing fixes** have been implemented.
 - **0 of 6 on-page tasks** are complete.
@@ -69,7 +84,7 @@ Only review/verification tasks are complete:
 - There is **no saved Lighthouse/PageSpeed baseline** and **no keyword map**.
 - The contact form, the `/booking` link and the privacy-page JavaScript are still defective.
 
-### 2.4 Top critical problems, in SEO-impact order
+### 2.5 Top critical problems, in SEO-impact order
 
 | # | Problem | Evidence | Impact |
 |---:|---|---|---|
@@ -750,7 +765,7 @@ Block public access to `README.md`, `*.php`, `package-lock.json`, `package.json`
 - [ ] P2: mobile layout tested at 320–1440 px; no horizontal clipping.
 - [ ] P2: form labels, autocomplete, consent and thank-you state implemented.
 - [ ] Baseline and final Lighthouse/PSI reports saved and compared.
-- [ ] Changes committed to `Thabsheera-dev`, pushed, PR opened, deployment reference recorded.
+- [ ] Deployment published and verified. Commit/push is not authorized by the owner at this time.
 - [ ] Manager review and sign-off recorded.
 
 **Prepared by:** ____________________  
@@ -760,4 +775,4 @@ Block public access to `README.md`, `*.php`, `package-lock.json`, `package.json`
 
 ---
 
-*End of tracker. No website code was modified. The only outputs of this review are `SUREPASS_AUDIT.md` and this `SUREPASS_TASK_TRACKER.md`; both are currently untracked on the `Thabsheera-dev` branch.*
+*End of tracker. The current source edits are local and uncommitted. No commit or push was created. Historical findings remain available for context but are superseded where §2.1 provides a newer status.*

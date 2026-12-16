@@ -44,7 +44,6 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
     />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <link rel="icon" href="./images/sp-favicon.ico" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css"
@@ -81,8 +80,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="./js/main.js"></script>
-    <script src="./js/index.js"></script>
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
 <!--     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script> -->
 
@@ -145,10 +142,17 @@
   </script>
   </head>
   <body>
+    <noscript>
+      <style>
+        .menu-icon { display: none !important; }
+        #nav-menu { display: flex !important; flex-direction: column; position: static !important; width: 100% !important; }
+      </style>
+    </noscript>
     <a class="skip-link" href="#main">Skip to main content</a>
+    <header>
     <nav
       style="
-        background-color: #499143;
+        background-color: #3a7a36;
         padding: 1rem;
         display: flex;
         justify-content: space-between;
@@ -167,6 +171,7 @@
             alt="The SurePass"
             width="200"
             height="44"
+            decoding="async"
             style="height: 43.76px; width: 200px"
           />
         </a>
@@ -245,6 +250,7 @@
         </li>
       </ul>
     </nav>
+    </header>
 
     <main id="main">
     <div style="margin-top: 50px;"></div>
@@ -373,7 +379,7 @@
 
     </main>
 
-    <div class="footer">
+    <footer class="footer">
       <div class="footer-top">
         <div class="container">
           <div class="row">
@@ -423,14 +429,8 @@
                 <!-- <li><i class="ion-ios-arrow-forward"></i> <a href="#team">Team</a></li> -->
                 <li>
                   <i class="ion-ios-arrow-forward"></i>
-                  <a href="https://www.branchselector.com/booking" style="text-decoration: none"
-                    >Book Appointments</a
-                  >
-                </li>
-                <li>
-                  <i class="ion-ios-arrow-forward"></i>
                   <a href="/#contact" style="text-decoration: none"
-                    >Contact us</a
+                    >Contact us about appointments</a
                   >
                 </li>
                 <!-- <li><i class="ion-ios-arrow-forward"></i> <a href="#faq">FAQ</a></li> -->
@@ -499,45 +499,16 @@
             style="width: 200px; border-radius: 5px"
             src="images/norton.png"
             alt="Norton Secured Logo"
+            width="300"
+            height="50"
+            loading="lazy"
+            decoding="async"
           />
         </section>
       </div>
-    </div>
+    </footer>
 
     <a href="#" class="back-to-top"><i class="ion-ios-arrow-up"></i></a>
+    <script src="./js/menu.js"></script>
   </body>
-  <script>
-    const menuIcon = document.querySelector(".menu-icon");
-    const navMenu = document.getElementById("nav-menu");
-    let isMenuOpen = false;
-
-    function checkScreenSize() {
-      if (window.innerWidth <= 1000) {
-        menuIcon.style.display = "block";
-        navMenu.style.display = isMenuOpen ? "flex" : "none";
-        navMenu.style.flexDirection = "column";
-        navMenu.style.position = "absolute";
-        navMenu.style.top = "100%";
-        navMenu.style.right = "0";
-        navMenu.style.backgroundColor = "#499143";
-        navMenu.style.width = "100%";
-        navMenu.style.padding = "1rem";
-      } else {
-        menuIcon.style.display = "none";
-        navMenu.style.display = "flex";
-        navMenu.style.flexDirection = "row";
-        navMenu.style.position = "static";
-        navMenu.style.width = "auto";
-        navMenu.style.padding = "5px";
-      }
-    }
-
-    menuIcon.addEventListener("click", () => {
-      isMenuOpen = !isMenuOpen;
-      checkScreenSize();
-    });
-
-    window.addEventListener("resize", checkScreenSize);
-    checkScreenSize();
-  </script>
 </html>

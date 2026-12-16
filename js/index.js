@@ -1,178 +1,33 @@
-document.addEventListener("DOMContentLoaded", function() {
-    const toggleBtn = document.getElementById("toggleBtn");
-    const textContent = document.getElementById("textContent");
+document.addEventListener("DOMContentLoaded", function () {
+  function setupToggle(buttonId, contentId) {
+    var button = document.getElementById(buttonId);
+    var content = document.getElementById(contentId);
 
-    toggleBtn.addEventListener("click", function(event) {
-        event.preventDefault(); // Prevent default behavior of the anchor
+    if (!button || !content) {
+      return;
+    }
 
-        // Check the current display status of the paragraph
-        if (textContent.style.display === "none" || textContent.style.display === "") {
-            textContent.style.display = "block"; // Show the text
-            toggleBtn.textContent = "Read Less"; // Change button text to "Read Less"
-        } else {
-            textContent.style.display = "none"; // Hide the text
-            toggleBtn.textContent = "Read More"; // Change button text back to "Read More"
-        }
+    button.setAttribute("aria-expanded", "false");
+
+    button.addEventListener("click", function (event) {
+      event.preventDefault();
+
+      var isHidden =
+        content.style.display === "none" || content.style.display === "";
+
+      content.style.display = isHidden ? "block" : "none";
+      button.textContent = isHidden ? "Read Less" : "Read More";
+      button.setAttribute("aria-expanded", String(isHidden));
     });
+  }
+
+  setupToggle("toggleBtn", "textContent");
+  setupToggle("toggleBtn1", "textContent1");
+  setupToggle("toggleBtn2", "textContent2");
+  setupToggle("togBtn", "Content");
+  setupToggle("togBtn1", "Content1");
+  setupToggle("togBtn2", "Content2");
+  setupToggle("togBtn3", "Content3");
+  setupToggle("togBtn4", "Content4");
+  setupToggle("togBtn5", "Content5");
 });
-
-document.addEventListener("DOMContentLoaded", function() {
-    const toggleBtn = document.getElementById("toggleBtn1");
-    const textContent = document.getElementById("textContent1");
-
-    toggleBtn.addEventListener("click", function(event) {
-        event.preventDefault(); // Prevent default behavior of the anchor
-
-        // Check the current display status of the paragraph
-        if (textContent.style.display === "none" || textContent.style.display === "") {
-            textContent.style.display = "block"; // Show the text
-            toggleBtn.textContent = "Read Less"; // Change button text to "Read Less"
-        } else {
-            textContent.style.display = "none"; // Hide the text
-            toggleBtn.textContent = "Read More"; // Change button text back to "Read More"
-        }
-    });
-});
-
-document.addEventListener("DOMContentLoaded", function() {
-    const toggleBtn = document.getElementById("toggleBtn2");
-    const textContent = document.getElementById("textContent2");
-
-    toggleBtn.addEventListener("click", function(event) {
-        event.preventDefault(); // Prevent default behavior of the anchor
-
-        // Check the current display status of the paragraph
-        if (textContent.style.display === "none" || textContent.style.display === "") {
-            textContent.style.display = "block"; // Show the text
-            toggleBtn.textContent = "Read Less"; // Change button text to "Read Less"
-        } else {
-            textContent.style.display = "none"; // Hide the text
-            toggleBtn.textContent = "Read More"; // Change button text back to "Read More"
-        }
-    });
-});
-
-// read more for service 
-document.addEventListener("DOMContentLoaded", function() {
-    const toggleBtn = document.getElementById("togBtn");
-    const textContent = document.getElementById("Content");
-
-    toggleBtn.addEventListener("click", function(event) {
-        event.preventDefault(); // Prevent default behavior of the anchor
-
-        // Check the current display status of the paragraph
-        if (textContent.style.display === "none" || textContent.style.display === "") {
-            textContent.style.display = "block"; // Show the text
-            toggleBtn.textContent = "Read Less"; // Change button text to "Read Less"
-        } else {
-            textContent.style.display = "none"; // Hide the text
-            toggleBtn.textContent = "Read More"; // Change button text back to "Read More"
-        }
-    });
-});
-
-document.addEventListener("DOMContentLoaded", function() {
-    const toggleBtn = document.getElementById("togBtn1");
-    const textContent = document.getElementById("Content1");
-
-    toggleBtn.addEventListener("click", function(event) {
-        event.preventDefault(); // Prevent default behavior of the anchor
-
-        // Check the current display status of the paragraph
-        if (textContent.style.display === "none" || textContent.style.display === "") {
-            textContent.style.display = "block"; // Show the text
-            toggleBtn.textContent = "Read Less"; // Change button text to "Read Less"
-        } else {
-            textContent.style.display = "none"; // Hide the text
-            toggleBtn.textContent = "Read More"; // Change button text back to "Read More"
-        }
-    });
-});
-
-document.addEventListener("DOMContentLoaded", function() {
-    const toggleBtn = document.getElementById("togBtn2");
-    const textContent = document.getElementById("Content2");
-
-    toggleBtn.addEventListener("click", function(event) {
-        event.preventDefault(); // Prevent default behavior of the anchor
-
-        // Check the current display status of the paragraph
-        if (textContent.style.display === "none" || textContent.style.display === "") {
-            textContent.style.display = "block"; // Show the text
-            toggleBtn.textContent = "Read Less"; // Change button text to "Read Less"
-        } else {
-            textContent.style.display = "none"; // Hide the text
-            toggleBtn.textContent = "Read More"; // Change button text back to "Read More"
-        }
-    });
-});
-
-document.addEventListener("DOMContentLoaded", function() {
-    const toggleBtn = document.getElementById("togBtn3");
-    const textContent = document.getElementById("Content3");
-
-    toggleBtn.addEventListener("click", function(event) {
-        event.preventDefault(); // Prevent default behavior of the anchor
-
-        // Check the current display status of the paragraph
-        if (textContent.style.display === "none" || textContent.style.display === "") {
-            textContent.style.display = "block"; // Show the text
-            toggleBtn.textContent = "Read Less"; // Change button text to "Read Less"
-        } else {
-            textContent.style.display = "none"; // Hide the text
-            toggleBtn.textContent = "Read More"; // Change button text back to "Read More"
-        }
-    });
-});
-
-document.addEventListener("DOMContentLoaded", function() {
-    const toggleBtn = document.getElementById("togBtn4");
-    const textContent = document.getElementById("Content4");
-
-    toggleBtn.addEventListener("click", function(event) {
-        event.preventDefault(); // Prevent default behavior of the anchor
-
-        // Check the current display status of the paragraph
-        if (textContent.style.display === "none" || textContent.style.display === "") {
-            textContent.style.display = "block"; // Show the text
-            toggleBtn.textContent = "Read Less"; // Change button text to "Read Less"
-        } else {
-            textContent.style.display = "none"; // Hide the text
-            toggleBtn.textContent = "Read More"; // Change button text back to "Read More"
-        }
-    });
-});
-
-document.addEventListener("DOMContentLoaded", function() {
-    const toggleBtn = document.getElementById("togBtn5");
-    const textContent = document.getElementById("Content5");
-
-    toggleBtn.addEventListener("click", function(event) {
-        event.preventDefault(); // Prevent default behavior of the anchor
-
-        // Check the current display status of the paragraph
-        if (textContent.style.display === "none" || textContent.style.display === "") {
-            textContent.style.display = "block"; // Show the text
-            toggleBtn.textContent = "Read Less"; // Change button text to "Read Less"
-        } else {
-            textContent.style.display = "none"; // Hide the text
-            toggleBtn.textContent = "Read More"; // Change button text back to "Read More"
-        }
-    });
-});
-
-function setMinDate() {
-    var today = new Date();
-    var day = String(today.getDate()).padStart(2, '0'); // Add leading zero if necessary
-    var month = String(today.getMonth() + 1).padStart(2, '0'); // Months are zero-indexed
-    var year = today.getFullYear();
-
-    // Format date as YYYY-MM-DD
-    var minDate = year + '-' + month + '-' + day;
-
-    // Set the minimum selectable date to today
-    document.getElementById('date').setAttribute('min', minDate);
-}
-
-// Call the function to set the minimum date when the page loads
-window.onload = setMinDate;

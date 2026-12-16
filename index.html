@@ -45,7 +45,6 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
     />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <link rel="icon" href="./images/sp-favicon.ico" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css"
@@ -218,10 +217,17 @@
     
   </head>
   <body>
+    <noscript>
+      <style>
+        .menu-icon { display: none !important; }
+        #nav-menu { display: flex !important; flex-direction: column; position: static !important; width: 100% !important; }
+      </style>
+    </noscript>
     <a class="skip-link" href="#main">Skip to main content</a>
+    <header>
     <nav
       style="
-        background-color: #499143;
+        background-color: #3a7a36;
         padding: 1rem;
         display: flex;
         justify-content: space-between;
@@ -240,6 +246,7 @@
             alt="The SurePass"
             width="200"
             height="44"
+            decoding="async"
             style="height: 43.76px; width: 200px"
           />
         </a>
@@ -318,6 +325,7 @@
         </li>
       </ul>
     </nav>
+    </header>
 
     <main id="main">
     <section id="home" class="home">
@@ -642,7 +650,7 @@
         </div>
     </div>
 </section> -->
-    <section id="work" class="about">
+    <section id="branch-selector" class="about">
       <h2 class="heading">Branch Selector</h2>
       <div class="row">
         <div class="content">
@@ -659,12 +667,18 @@
             about their academic and career paths, rather than relying solely on
             traditional advice or external pressures.
           </p>
-          <a href="https://www.branchselector.com/" target="_blank">
+          <a
+            href="https://www.branchselector.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <img
               src="images/BranchSelector2.0.png"
               alt="BranchSelector career assessment platform"
               width="317"
               height="81"
+              loading="lazy"
+              decoding="async"
             />
           </a>
         </div>
@@ -675,7 +689,14 @@
 
   
     <div class="communicate">
-      <img src="./images/surePass.png" alt="The SurePass" width="1313" height="479" />
+      <img
+        src="./images/surePass.png"
+        alt="The SurePass"
+        width="1313"
+        height="479"
+        loading="lazy"
+        decoding="async"
+      />
       <p>
         <br />Any questions in your mind? Don't worry feel free to contact us.
       </p>
@@ -707,7 +728,14 @@
         <div class="owl-carousel testimonials-carousel">
           <div class="testimonial-item row align-items-center">
             <div class="testimonial-img">
-              <img src="./images/Anish.jpeg" alt="Anish U, SurePass student" />
+              <img
+                src="./images/Anish.webp"
+                alt="Anish U, SurePass student"
+                width="104"
+                height="104"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div class="testimonial-text">
               <h3>Anish U</h3>
@@ -720,7 +748,14 @@
           </div>
           <div class="testimonial-item row align-items-center">
             <div class="testimonial-img">
-              <img src="./images/bhavith.png" alt="Bhavith B Shetty, SurePass student" />
+              <img
+                src="./images/bhavith.jpg"
+                alt="Bhavith B Shetty, SurePass student"
+                width="320"
+                height="320"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div class="testimonial-text">
               <h3>Bhavith B Shetty</h3>
@@ -733,7 +768,14 @@
           </div>
           <div class="testimonial-item row align-items-center">
             <div class="testimonial-img">
-              <img src="./images/manav.png" alt="Manav Makhasana, SurePass student" />
+              <img
+                src="./images/manav.jpg"
+                alt="Manav Makhasana, SurePass student"
+                width="300"
+                height="300"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div class="testimonial-text">
               <h3>Manav Makhasana</h3>
@@ -746,7 +788,14 @@
           </div>
           <div class="testimonial-item row align-items-center">
             <div class="testimonial-img">
-              <img src="./images/poorvi.jpeg" alt="Poorvi Shetty, SurePass student" />
+              <img
+                src="./images/poorvi.jpg"
+                alt="Poorvi Shetty, SurePass student"
+                width="320"
+                height="320"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div class="testimonial-text">
               <h3>Poorvi Shetty</h3>
@@ -759,7 +808,14 @@
           </div>
           <div class="testimonial-item row align-items-center">
             <div class="testimonial-img">
-              <img src="./images/saanvi.jpeg" alt="Saanvi Chethan, SurePass student" />
+              <img
+                src="./images/saanvi.jpg"
+                alt="Saanvi Chethan, SurePass student"
+                width="320"
+                height="320"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div class="testimonial-text">
               <h3>Saanvi Chethan</h3>
@@ -774,28 +830,7 @@
       </div>
     </div>
 
-    <!-- <div class="clients mt-100">
-    <div class="container">
-        <div class="section-header">
-            <h2>Our Clients</h2>
-            <p>
-                We don't just build softwares, we build your business.
-            </p>
-        </div>
-        <div class="owl-carousel clients-carousel">
-            <img src="./images/image.png" alt="Client Logo">
-            <img src="./images/image.png" alt="Client Logo">
-            <img src="./images/image.png" alt="Client Logo">
-            <img src="./images/image.png" alt="Client Logo">
-            <img src="./images/image.png" alt="Client Logo">
-            <img src="./images/image.png" alt="Client Logo">
-            <img src="./images/image.png" alt="Client Logo">
-            <img src="./images/image.png" alt="Client Logo">
-        </div>
-    </div>
-</div> -->
-    <a href="#" class="back-to-top"><i class="ion-ios-arrow-up"></i></a>
-    <a href="https://wa.me/+918951511111" class="go-to-whatsapp"><i class="ion ion-logo-whatsapp"></i></a>
+    <a href="https://wa.me/918951111111" class="go-to-whatsapp" aria-label="Chat with The SurePass on WhatsApp" rel="noopener"><i class="ion ion-logo-whatsapp" aria-hidden="true"></i></a>
     <script src="lib/jquery/jquery.min.js"></script>
     <script src="lib/jquery/jquery-migrate.min.js"></script>
     <script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -825,13 +860,17 @@
           action="https://formsubmit.co/educatorananth@gmail.com"
           method="POST"
         >
+          <label class="sr-only" for="contact-name">Name</label>
           <input
             type="text"
+            id="contact-name"
             name="name"
             placeholder="Name"
             class="contact-form-txt"
+            autocomplete="name"
             required
           />
+          <label class="sr-only" for="phone">Contact number</label>
           <input
             type="tel"
             id="phone"
@@ -841,15 +880,21 @@
             placeholder="Contact number"
             maxlength="10"
             class="contact-form-phone"
+            autocomplete="tel"
           />
+          <label class="sr-only" for="contact-email">Email</label>
           <input
             type="email"
+            id="contact-email"
             name="email"
             placeholder="Email"
             class="contact-form-email"
+            autocomplete="email"
             required
           />
+          <label class="sr-only" for="contact-message">Your Message</label>
           <textarea
+            id="contact-message"
             placeholder="Your Message"
             name="message"
             class="contact-form-txtarea"
@@ -875,7 +920,7 @@
 
     </main>
 
-    <div class="footer">
+    <footer class="footer">
       <div class="footer-top">
         <div class="container">
           <div class="row">
@@ -925,14 +970,8 @@
                 <!-- <li><i class="ion-ios-arrow-forward"></i> <a href="#team">Team</a></li> -->
                 <li>
                   <i class="ion-ios-arrow-forward"></i>
-                  <a href="https://www.branchselector.com/booking" target="_blank" style="text-decoration: none"
-                    >BranchSelector</a
-                  >
-                </li>
-                <li>
-                  <i class="ion-ios-arrow-forward"></i>
                   <a href="#contact" style="text-decoration: none"
-                    >Contact us</a
+                    >Contact us about appointments</a
                   >
                 </li>
               </ul>
@@ -1000,45 +1039,16 @@
             style="width: 200px; border-radius: 5px"
             src="images/norton.png"
             alt="Norton Secured Logo"
+            width="300"
+            height="50"
+            loading="lazy"
+            decoding="async"
           />
         </section>
       </div>
-    </div>
+    </footer>
 
-    <a href="#" class="back-to-top"><i class="ion-ios-arrow-up"></i></a>
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="ion-ios-arrow-up" aria-hidden="true"></i></a>
+    <script src="./js/menu.js"></script>
   </body>
-  <script>
-    const menuIcon = document.querySelector(".menu-icon");
-    const navMenu = document.getElementById("nav-menu");
-    let isMenuOpen = false;
-
-    function checkScreenSize() {
-      if (window.innerWidth <= 1000) {
-        menuIcon.style.display = "block";
-        navMenu.style.display = isMenuOpen ? "flex" : "none";
-        navMenu.style.flexDirection = "column";
-        navMenu.style.position = "absolute";
-        navMenu.style.top = "100%";
-        navMenu.style.right = "0";
-        navMenu.style.backgroundColor = "#499143";
-        navMenu.style.width = "100%";
-        navMenu.style.padding = "1rem";
-      } else {
-        menuIcon.style.display = "none";
-        navMenu.style.display = "flex";
-        navMenu.style.flexDirection = "row";
-        navMenu.style.position = "static";
-        navMenu.style.width = "auto";
-        navMenu.style.padding = "5px";
-      }
-    }
-
-    menuIcon.addEventListener("click", () => {
-      isMenuOpen = !isMenuOpen;
-      checkScreenSize();
-    });
-
-    window.addEventListener("resize", checkScreenSize);
-    checkScreenSize();
-  </script>
 </html>

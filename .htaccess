@@ -5,6 +5,11 @@
 Options -Indexes
 DirectoryIndex index.html
 
+<IfModule mod_mime.c>
+  AddType text/plain .txt
+  AddType application/xml .xml
+</IfModule>
+
 # Return a real 404 for unknown paths instead of the homepage.
 ErrorDocument 404 /404.html
 
