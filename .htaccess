@@ -17,6 +17,7 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^about/?$ / [R=301,L]
+  RewriteRule ^(?:\.git|\.env|reports|docs)(?:/|$) - [F,L]
 </IfModule>
 
 # Browser hardening.
@@ -28,8 +29,16 @@ ErrorDocument 404 /404.html
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 </IfModule>
 
-# Do not expose repository or library source files.
-<FilesMatch "^(README\.md|package\.json|package-lock\.json|\.env|\.git.*)$">
+# Cache static assets. Filenames are not content-hashed yet, so use a moderate
+# max-age rather than immutable caching.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|jpg|jpeg|png|webp|ico|svg|woff|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+# Do not expose repository, documentation, report or library source files.
+<FilesMatch "\.(md|php)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
@@ -39,7 +48,7 @@ ErrorDocument 404 /404.html
   </IfModule>
 </FilesMatch>
 
-<FilesMatch "\.php$">
+<FilesMatch "^(package\.json|package-lock\.json|\.env|\.git.*)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>

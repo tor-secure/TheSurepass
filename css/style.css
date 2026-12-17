@@ -1470,6 +1470,24 @@ div[id]{
     display: block;
 }
 
+.form-consent{
+    font-size: 1.3rem;
+    color: #333;
+    margin: 0.8rem 0;
+    text-align: left;
+}
+
+.form-consent a{
+    color: #2f6b2b;
+    text-decoration: underline;
+}
+
+@media (max-width: 768px){
+    p{
+        text-align: left !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce){
     html{
         scroll-behavior: auto;

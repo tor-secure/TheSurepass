@@ -1,0 +1,47 @@
+# Keyword Validation Worksheet — TheSurePass
+
+**Status:** proposed map only — not yet validated. Do not quote search volume or difficulty in a client report until these rows are completed from a sourced tool (Search Console, Keyword Planner, Ahrefs or equivalent).
+
+**Site:** https://thesurepass.com  
+**Confirmed offering:** exam coaching, career counselling, psychometric assessment and mentoring in Mangalore, for students from LKG to PhD.  
+**Prepared:** 17 December 2026
+
+## Current URL targeting (implemented locally)
+
+| URL | Primary keyword hypothesis | Secondary keywords | Intent | Validation needed |
+|---|---|---|---|---|
+| `/` | SurePass Mangalore / exam coaching Mangalore | career guidance Mangalore, career counselling Mangalore, psychometric assessment Mangalore, student mentoring Mangalore | Local commercial | Volume, difficulty, SERP intent, brand vs non-brand split, overlap with service terms |
+| `/privacy-policy` | The SurePass privacy policy | data protection, contact form privacy | Informational / trust | Brand/navigational only; no growth targeting needed |
+
+## Proposed service pages (only if approved; currently no separate URLs)
+
+| Proposed URL | Primary keyword hypothesis | Secondary keywords | Intent | Validation needed |
+|---|---|---|---|---|
+| `/services/assessment` | psychometric assessment Mangalore | career aptitude test Mangalore, student assessment | Commercial | Volume, difficulty, local intent, overlap with `/` |
+| `/services/counselling` | career counselling Mangalore | student counselling Mangalore, exam failure counselling | Commercial | Volume, difficulty, local intent, overlap with `/` |
+| `/services/coaching` | exam coaching Mangalore | coaching for failed students, repeat exam coaching | Commercial | Volume, difficulty, local intent, overlap with `/` |
+| `/services/faculty-connect` | faculty connect Mangalore | tutor support, expert faculty | Commercial | Demand may be low; validate before building |
+| `/services/motivational-sessions` | motivational sessions for students Mangalore | student motivation, exam confidence | Commercial | Validate demand before building |
+| `/services/career-guidance-seminars` | career guidance seminar Mangalore | school career guidance programme | Commercial | Validate B2B/school intent |
+
+## Validation record
+
+| Keyword | Source/tool | Date | Volume | Difficulty | SERP intent | Overlap/cannibalisation risk | Decision |
+|---|---|---|---:|---:|---|---|---|
+| SurePass Mangalore | | | | | | | |
+| exam coaching Mangalore | | | | | | | |
+| career guidance Mangalore | | | | | | | |
+| career counselling Mangalore | | | | | | | |
+| psychometric assessment Mangalore | | | | | | | |
+| student mentoring Mangalore | | | | | | | |
+| psychometric assessment Mangalore (service page) | | | | | | | |
+| career aptitude test Mangalore | | | | | | | |
+| career counselling Mangalore (service page) | | | | | | | |
+| exam coaching Mangalore (service page) | | | | | | | |
+| career guidance seminar Mangalore | | | | | | | |
+
+## Notes
+
+- Brand variants found in copy: `SurePass`, `Sure Pass`, `TheSurePass`. Metadata/schema/footer standardised to **The SurePass**; keep `SurePass` as body/alternate name and leave verbatim testimonials unchanged.
+- The off-domain blog is `https://www.branchselector.com/blog` — do not target branch-selector terms on SurePass pages.
+- No dedicated on-domain blog exists; do not build one without approval.

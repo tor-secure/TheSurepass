@@ -9,9 +9,9 @@
 **Hard deadline:** 19 December 2026  
 **Scope:** `thesurepass.com` only. The workplan covers eight domains; this tracker covers only site 07.
 
-> **Current-state warning:** This tracker was initially written against an older repository state. The source and live site were rechecked on 15 December 2026; use the current reconciliation in §2.1, not the historical scorecard or stale evidence in the task tables below.
+> **Current-state warning:** This tracker was initially written against an older repository state. Use §11 (17 December 2026 update) and the implementation addendum in `SUREPASS_AUDIT.md` Appendix D for the current status; the day-by-day tables and §2.1 below are historical.
 >
-> **Change handling:** Source edits are present locally and remain uncommitted. No commit or push will be made. Do not treat the handover checklist's commit/push item as authorized.
+> **Change handling:** Source edits are committed and pushed to `origin/Thabsheera-dev` (HEAD `c289fec` plus the 17 December follow-up commit). They have **not** been merged to `main` or deployed to the live site.
 
 ---
 
@@ -775,4 +775,39 @@ Block public access to `README.md`, `*.php`, `package-lock.json`, `package.json`
 
 ---
 
-*End of tracker. The current source edits are local and uncommitted. No commit or push was created. Historical findings remain available for context but are superseded where §2.1 provides a newer status.*
+---
+
+## 11. Current status update — 17 December 2026
+
+### 11.1 Completed locally
+
+- All implementation work listed in `SUREPASS_AUDIT.md` Appendix D is committed on `Thabsheera-dev` and pushed to `origin/Thabsheera-dev`.
+- Content previously hidden behind "Read More" toggles is now rendered by default on the homepage; the obsolete `js/index.js` toggle script was removed.
+- Removed unused Lightbox, Waypoints and CounterUp assets from both pages; removed unused Easing script and replaced its easing call in `js/main.js`. This fixed the Lighthouse `crawlable-anchors` SEO failure caused by Lightbox injecting an `href`-less close link.
+- Copy fixes applied on the homepage: double comma, `assessee` grammar, stale "Now in 2024" wording.
+- Top navigation expanded with About and Our Work links on both pages.
+- Contact form now includes a Privacy Policy consent notice.
+- Responsive copy left-aligned on narrow screens; consent text styled.
+- `.htaccess` now adds moderate static-asset cache headers and blocks `reports/`, `docs/`, `.git`, `.env`, Markdown files and PHP source from public access.
+- `sitemap.xml` `lastmod` refreshed to 2026-12-17.
+- Added `reports/README.md`, `reports/keyword-validation-worksheet.md`, live baseline Lighthouse reports and local fixed-branch Lighthouse reports under `reports/baseline/` and `reports/final/`.
+- Local Lighthouse results: homepage desktop 97/100/100/100 (perf/a11y/BP/SEO), homepage mobile 77/100/100/100, `/privacy-policy` mobile 84/100/100/100; live old production baseline was mobile 81/87/69/85 and desktop 89/87/69/85 (lab only).
+
+### 11.2 Still pending (requires production access, external tools or client approval)
+
+| Item | Reason pending | Owner / next action |
+|---|---|---|
+| Merge/deploy `Thabsheera-dev` to production | Host/Cloudflare/GSC access and deployment authorization not available | Client/host: merge to `main` or deploy branch; then recheck robots, sitemap, 404, `/about` redirect, headers and assets live |
+| Validate keywords (demand, difficulty, overlap) and finalise keyword-to-page map | Requires keyword tool / Search Console access; worksheet prepared | Client/SEO owner: complete `reports/keyword-validation-worksheet.md` |
+| Build/approve service, about and contact pages | New-page content and architecture need approval; six services currently share `/` | Client: approve page scope/content before build |
+| Replace personal Gmail `formsubmit.co` endpoint, add thank-you state, test submission | Requires client-approved business inbox/server handler and approval to submit test form | Client: provide endpoint/consent approval; then implement and test |
+| Search Console verification and sitemap submission | Requires property-owner authorization | Client: confirm GSC access; verify and submit `/sitemap.xml` |
+| Post-deployment Lighthouse/PSI final comparison and CrUX field data / INP | Lab baseline (old live) and local fixed-branch Lighthouse reports are saved; final production runs and field data need deployed URLs and PSI/CrUX access | Client/SEO owner: run PSI/CrUX and final Lighthouse against production after deployment; save to `reports/final/` |
+| Live post-deployment re-crawl and viewport/regression QA | Depends on deployment; local checks were static only | Client/QA: verify live after deployment |
+| External schema validation (Rich Results Test) | Requires browser/online validator against deployed URLs | Client/QA: validate after deployment |
+| Final report, deployment reference and approval sign-off | Depends on deployment and client review | Client/manager: review and sign off |
+| Optional duplicate JS/CSS/icon library cleanup | Deferred by client instruction ("keep libraries, fix SEO only") | Revisit after 19 December if approved |
+
+**Blog:** No dedicated SurePass blog exists and no blog work is assigned. Do not publish or build a blog for this domain without approval.
+
+*End of tracker. Local source is committed and pushed on `Thabsheera-dev`; production deployment and external measurement/approval items above remain open.*
