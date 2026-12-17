@@ -162,7 +162,7 @@
         "serviceType": "Psychometric assessment",
         "provider": { "@id": "https://thesurepass.com/#organization" },
         "areaServed": { "@type": "City", "name": "Mangalore" },
-        "url": "https://thesurepass.com/#service"
+        "url": "https://thesurepass.com/services/assessment/"
       },
       {
         "@type": "Service",
@@ -171,7 +171,7 @@
         "serviceType": "Career counselling",
         "provider": { "@id": "https://thesurepass.com/#organization" },
         "areaServed": { "@type": "City", "name": "Mangalore" },
-        "url": "https://thesurepass.com/#service"
+        "url": "https://thesurepass.com/services/counselling/"
       },
       {
         "@type": "Service",
@@ -180,7 +180,7 @@
         "serviceType": "Exam coaching",
         "provider": { "@id": "https://thesurepass.com/#organization" },
         "areaServed": { "@type": "City", "name": "Mangalore" },
-        "url": "https://thesurepass.com/#service"
+        "url": "https://thesurepass.com/services/coaching/"
       },
       {
         "@type": "Service",
@@ -189,7 +189,7 @@
         "serviceType": "Faculty and tutor connect",
         "provider": { "@id": "https://thesurepass.com/#organization" },
         "areaServed": { "@type": "City", "name": "Mangalore" },
-        "url": "https://thesurepass.com/#service"
+        "url": "https://thesurepass.com/services/faculty-connect/"
       },
       {
         "@type": "Service",
@@ -198,7 +198,7 @@
         "serviceType": "Motivational sessions for students",
         "provider": { "@id": "https://thesurepass.com/#organization" },
         "areaServed": { "@type": "City", "name": "Mangalore" },
-        "url": "https://thesurepass.com/#service"
+        "url": "https://thesurepass.com/services/motivational-sessions/"
       },
       {
         "@type": "Service",
@@ -207,7 +207,7 @@
         "serviceType": "Career guidance seminars",
         "provider": { "@id": "https://thesurepass.com/#organization" },
         "areaServed": { "@type": "City", "name": "Mangalore" },
-        "url": "https://thesurepass.com/#service"
+        "url": "https://thesurepass.com/services/career-guidance-seminars/"
       }
     ]
   }
@@ -284,7 +284,7 @@
         </li>
         <li>
           <a
-            href="/#service"
+            href="/services/"
             style="
               padding: 7px;
               color: white;
@@ -297,7 +297,7 @@
         </li>
         <li>
           <a
-            href="/#about"
+            href="/about/"
             style="
               padding: 7px;
               color: white;
@@ -310,7 +310,7 @@
         </li>
         <li>
           <a
-            href="/#work"
+            href="/about/#work"
             style="
               padding: 7px;
               color: white;
@@ -323,7 +323,7 @@
         </li>
         <li>
           <a
-            href="/#contact"
+            href="/contact/"
             style="
               padding: 7px;
               color: white;
@@ -478,7 +478,7 @@
               <span class="icon feature_box_col_one"
                 ><i class="fa fa-file-alt"></i
               ></span>
-              <h3>Assessment</h3>
+              <h3><a href="/services/assessment/">Assessment</a></h3>
               <p>
                 Psychometric Assessments are standard scientific methods used to
                 measure an individual's mental capabilities and behavioral
@@ -499,7 +499,7 @@
               <span class="icon feature_box_col_two"
                 ><i class="fa fa-user"></i
               ></span>
-              <h3>Counselling</h3>
+              <h3><a href="/services/counselling/">Counselling</a></h3>
               <p>
                 Counselling is a process when an assessee and a counselor agree
                 to set aside time to explore the assessee's queries, concerns and
@@ -530,7 +530,7 @@
               <span class="icon feature_box_col_three"
                 ><i class="fa fa-users"></i
               ></span>
-              <h3>Coaching</h3>
+              <h3><a href="/services/coaching/">Coaching</a></h3>
               <p>
                 Coaching, in its simplest form, means to train, tutor or give
                 instructions. Coaching is used to identify and assess growth and
@@ -552,7 +552,7 @@
               <span class="icon feature_box_col_three"
                 ><i class="fa fa-handshake"></i
               ></span>
-              <h3>Faculty Connect</h3>
+              <h3><a href="/services/faculty-connect/">Faculty Connect</a></h3>
               <p>
                 SurePass connects the student to the best teacher. Our aim is
                 to make sure that the students clear every exam that he appears.
@@ -582,7 +582,7 @@
               <span class="icon feature_box_col_four"
                 ><i class="fa fa-lightbulb"></i
               ></span>
-              <h3>Motivational Sessions</h3>
+              <h3><a href="/services/motivational-sessions/">Motivational Sessions</a></h3>
               <p>
                 Motivational Sessions are designed to inspire and empower
                 individuals to achieve their personal and professional goals
@@ -608,7 +608,7 @@
               <span class="icon feature_box_col_five"
                 ><i class="fa fa-briefcase"></i
               ></span>
-              <h3>Career Guidance Seminars</h3>
+              <h3><a href="/services/career-guidance-seminars/">Career Guidance Seminars</a></h3>
               <p>
                 Our Career Guidance Seminars provide insightful advice and
                 strategies to help individuals make informed career choices and
@@ -730,7 +730,7 @@
       <div>
         <p class="fa fa-phone">+91 8951511111</p>
       </div>
-      <a href="#contact"><button class="btn">Contact Now</button></a>
+      <a href="/contact/"><button class="btn">Contact Now</button></a>
     </div>
 
     <div class="testimonials mt-100">
@@ -871,6 +871,9 @@
           action="https://formsubmit.co/educatorananth@gmail.com"
           method="POST"
         >
+          <input type="hidden" name="_next" value="https://thesurepass.com/thank-you/" />
+          <input type="hidden" name="_subject" value="New website enquiry — The SurePass" />
+          <input type="hidden" name="_honey" value="" />
           <label class="sr-only" for="contact-name">Name</label>
           <input
             type="text"
@@ -944,19 +947,19 @@
               <ul>
                 <li>
                   <i class="ion-ios-arrow-forward"></i>
-                  <a href="#home" style="text-decoration: none">Main Menu</a>
+                  <a href="/" style="text-decoration: none">Main Menu</a>
                 </li>
                 <li>
                   <i class="ion-ios-arrow-forward"></i>
-                  <a href="#home1" style="text-decoration: none">Home</a>
+                  <a href="/" style="text-decoration: none">Home</a>
                 </li>
                 <li>
                   <i class="ion-ios-arrow-forward"></i>
-                  <a href="#about" style="text-decoration: none">About us</a>
+                  <a href="/about/" style="text-decoration: none">About us</a>
                 </li>
                 <li>
                   <i class="ion-ios-arrow-forward"></i>
-                  <a href="#work" style="text-decoration: none">Our Work</a>
+                  <a href="/about/#work" style="text-decoration: none">Our Work</a>
                 </li>
                 <li>
                   <i class="ion-ios-arrow-forward"></i>
@@ -972,7 +975,7 @@
               <ul>
                 <li>
                   <i class="ion-ios-arrow-forward"></i>
-                  <a href="#service" style="text-decoration: none">Services</a>
+                  <a href="/services/" style="text-decoration: none">Services</a>
                 </li>
                 <li>
                   <i class="ion-ios-arrow-forward"></i>
@@ -985,7 +988,7 @@
                 <!-- <li><i class="ion-ios-arrow-forward"></i> <a href="#team">Team</a></li> -->
                 <li>
                   <i class="ion-ios-arrow-forward"></i>
-                  <a href="#contact" style="text-decoration: none"
+                  <a href="/contact/" style="text-decoration: none"
                     >Contact us about appointments</a
                   >
                 </li>
@@ -1051,7 +1054,7 @@
           <br />
           <img
             class="norton"
-            style="width: 200px; border-radius: 5px"
+            style="width: 200px; height: auto; border-radius: 5px"
             src="images/norton.png"
             alt="Norton Secured Logo"
             width="300"

@@ -23,6 +23,7 @@ Notes:
 - Lab data only; no CrUX field data / INP was available.
 - The local fixed-branch run was served by a simple local static server without production Brotli compression or CDN caching, so the mobile performance number is not directly comparable to the Cloudflare-served baseline. Re-run against production after deployment for the real final comparison.
 - Mobile performance remains limited by render-blocking duplicate CSS/JS libraries (Bootstrap/jQuery/icon duplicates), which were intentionally retained per the client instruction "keep libraries, fix SEO only".
+- Follow-up local Lighthouse spot checks on the new `/about/`, `/services/` and `/contact/` pages (17 Dec 2026, not saved as report artifacts) each scored 100 for accessibility, best practices and SEO; the footer image aspect-ratio issue they surfaced was fixed.
 
 **Redaction:** Lighthouse reports capture every network URL requested by the tested page. Google Maps API key query parameters in these reports were replaced with `REDACTED_GOOGLE_MAPS_API_KEY`. Never commit raw Lighthouse reports (or other browser/network exports) without scanning them for keys, tokens, cookies or other secrets first.
 

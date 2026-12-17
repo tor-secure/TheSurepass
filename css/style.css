@@ -1488,6 +1488,110 @@ div[id]{
     }
 }
 
+/* --- Content pages (December 2026) --- */
+.breadcrumb{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 4rem 0;
+    font-size: 1.5rem;
+    text-align: left;
+    color: #555;
+}
+
+.breadcrumb a{
+    color: #2f6b2b;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.about .row .content ul{
+    text-align: left;
+    font-size: 2rem;
+    color: #333;
+    line-height: 3rem;
+    padding-left: 2.5rem;
+    margin: 1rem 0;
+}
+
+.about .row .content li{
+    list-style: disc;
+    padding: 0.3rem 0;
+}
+
+.about .row .content a:not(.service-cta):not(.service-link){
+    color: #2f6b2b;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.page-actions{
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.service-cta{
+    display: inline-block;
+    padding: 1rem 2.4rem;
+    border-radius: 999px;
+    background: #3a7a36;
+    color: #fff !important;
+    font-size: 1.6rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    line-height: 2.2rem;
+}
+
+.service-cta:hover,
+.service-cta:focus-visible{
+    background: #2f6b2b;
+}
+
+.service-cta.secondary{
+    background: #fff;
+    color: #2f6b2b !important;
+    border: 2px solid #3a7a36;
+}
+
+.service-cta.secondary:hover,
+.service-cta.secondary:focus-visible{
+    background: #eef6ec;
+}
+
+.item h3 a{
+    color: #333;
+}
+
+.item h3 a:hover,
+.item h3 a:focus-visible{
+    color: #2f6b2b;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.service-more{
+    margin-top: 0.5rem;
+}
+
+.service-link{
+    display: inline-block;
+    color: #2f6b2b;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 768px){
+    .about .row{
+        padding: 0 1.5rem;
+    }
+    .breadcrumb{
+        padding: 1.5rem 1.5rem 0;
+    }
+}
+
 @media (prefers-reduced-motion: reduce){
     html{
         scroll-behavior: auto;

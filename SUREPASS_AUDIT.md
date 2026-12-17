@@ -720,10 +720,10 @@ Recommended external validators (no installation required):
 | Area | Status | Evidence |
 |---|---|---|
 | P0 — Root `robots.txt` at web root | ✅ Complete (local) | `robots.txt`: `User-agent: *`, `Allow: /`, `Sitemap: https://thesurepass.com/sitemap.xml` |
-| P0 — Root `sitemap.xml` at web root | ✅ Complete (local) | `sitemap.xml`: 2 URLs (`/`, `/privacy-policy`), current `lastmod`, no `priority` |
+| P0 — Root `sitemap.xml` at web root | ✅ Complete (local; expanded in Appendix E) | Original 2 URLs (`/`, `/privacy-policy`) expanded to 11 URLs in Appendix E, current `lastmod`, no `priority` |
 | P0 — Canonical URLs corrected | ✅ Complete (local) | Homepage → `https://thesurepass.com/`; privacy → `https://thesurepass.com/privacy-policy` |
 | P0 — Real 404 handling | ✅ Complete (local) | `404.html` with `noindex`; `.htaccess` `ErrorDocument 404 /404.html` |
-| P0 — `/about` 301 redirect to `/` | ✅ Complete (local) | `.htaccess` `RewriteRule ^about/?$ / [R=301,L]` |
+| P0 — `/about` handling | ✅ Superseded (local) | Originally redirected `/about` → `/`; Appendix E replaces it with a real `/about/` page and a directory trailing-slash 301 in `.htaccess` |
 | P0 — Missing OG image, Apple touch icon, schema logo | ✅ Complete (local) | `images/surepass-og-image.jpg` (1200×630), `images/apple-touch-icon.png` (180×180), `images/logo.png` (512×512) |
 | P1 — Unique titles & descriptions | ✅ Complete (local) | Homepage: "SurePass Mangalore: Coaching, Career Guidance & Mentoring"; Privacy: "Privacy Policy: The SurePass" |
 | P1 — Heading hierarchy fixed | ✅ Complete (local) | H1 → service keywords; `<h6>` → `<h3>`; footer `<h4>` → `<h3>`; privacy subheads → `<h2 class="policy-heading">` |
@@ -821,3 +821,51 @@ Recommended external validators (no installation required):
 **Overall:** All code-level SEO fixes identified in this audit are implemented locally and committed to `Thabsheera-dev`; they have not been merged to `main` or deployed. Production verification, Search Console submission, and external keyword/performance measurement remain pending. See `SUREPASS_TASK_TRACKER.md` §11 for the 17 December 2026 reconciliation.
 
 *Implementation performed by: OpenCode agent, 16 December 2026*
+
+---
+
+## Appendix E — Full Local Completion Pass (17 December 2026)
+
+Following the 17 December request to finish all remaining unfinished work that can be done locally, the previously deferred page architecture was implemented locally on `Thabsheera-dev`.
+
+### E1. New and updated pages
+
+- `/about/` — promoter and organisation background, support approach, "Our Work" anchor (`#work`).
+- `/services/` — service hub with links to six dedicated service pages.
+- `/services/assessment/`, `/services/counselling/`, `/services/coaching/`, `/services/faculty-connect/`, `/services/motivational-sessions/`, `/services/career-guidance-seminars/` — individual service pages with service-specific headings, descriptions and `Service` schema.
+- `/contact/` — address, phone, email, WhatsApp, keyless Google Maps embed and the enquiry form (reCAPTCHA enabled on this page only).
+- `/thank-you/` — post-submission confirmation page marked `noindex, follow` and excluded from `sitemap.xml`.
+- Each new page has unique title/description, canonical, Open Graph/Twitter metadata, `theme-color`, skip link, landmarks, breadcrumb where applicable and JSON-LD (`AboutPage`, `CollectionPage`/`ItemList`, `ContactPage`, `WebPage`, `Service`, `BreadcrumbList`).
+- Page copy was adapted from existing SurePass homepage/service/promoter copy already in the repository; no pricing, guarantees or new business claims were invented. Client review of the copy is still recommended before launch.
+- Shared footer link targets and 404 links now point to the new pages; the homepage service cards and schema service URLs point to their dedicated service pages.
+- Contact forms on `/` and `/contact/` gained FormSubmit hidden fields (`_next` → `/thank-you/`, `_subject`, `_honey`) alongside existing labels, autocomplete and consent notice. The destination email remains the existing `educatorananth@gmail.com` FormSubmit endpoint pending a client-approved business inbox.
+
+### E2. Technical updates
+
+- `sitemap.xml` now lists `/`, `/about/`, `/services/`, all six service pages, `/contact/` and `/privacy-policy` (11 URLs); `/thank-you/` is intentionally omitted.
+- `.htaccess` replaced the old `/about` redirect with a generic directory trailing-slash 301 (`RewriteCond %{REQUEST_FILENAME} -d` / `RewriteRule ^(.+[^/])$ /$1/ [R=301,L]`) so `/about` and `/services/...` canonicalise to their slash URLs; exposure blocks remain in place.
+- `css/style.css` gained styles for breadcrumbs, content-page lists/links, CTA buttons, service-card links and mobile spacing.
+- Footer Norton logo given `height: auto` across pages to remove Lighthouse image-aspect-ratio distortion.
+
+### E3. Local validation performed
+
+| Check | Method | Result |
+|---|---|---|
+| Static route availability | Local static server on `127.0.0.1:8099` | HTTP 200 for all new pages, homepage, privacy, robots, sitemap, CSS, JS and tested assets; HTTP 404 for unknown path |
+| HTML / JSON-LD / links | Local Node QA script over all HTML files | 13 HTML files; JSON-LD parses on all pages; no duplicate IDs; no missing local `href`/`src` targets; title, description and one H1 per page (404 uses multiline meta description) |
+| JS syntax | Node syntax parse of `js/main.js`, `js/menu.js` | Passed |
+| Lighthouse spot checks (local) | Lighthouse 13.9.0 on `/about/`, `/services/`, `/contact/` | Accessibility 100, Best Practices 100, SEO 100 on each (temp checks, not committed as artifacts) |
+| Secret scan | Pattern scan for Google/Firebase API keys, GitHub tokens, private keys | No live keys in site source or committed reports (Google Maps key remains redacted in baseline reports) |
+| Keyword worksheet | Updated `reports/keyword-validation-worksheet.md` | All new URLs added with hypothesis-only targeting; validation still pending |
+
+### E4. Still external / pending
+
+- Production deployment and live verification (host/Cloudflare/owner access).
+- Search Console verification and sitemap submission.
+- Keyword volume/difficulty/SERP validation and final keyword-to-page decisions.
+- Client review/approval of new page copy and URL structure.
+- Replacement of the personal Gmail FormSubmit endpoint with an approved business inbox/handler and a live form submission test.
+- Post-deployment Lighthouse/PSI/CrUX field data, Rich Results Test and final crawl.
+- Google Cloud API key restriction/rotation and GitHub Support purge of the cached old commit containing the previously exposed key.
+- Optional duplicate library cleanup (deferred per client instruction "keep libraries, fix SEO only").
+- Blog remains out of scope / not built (no dedicated blog; no approval).

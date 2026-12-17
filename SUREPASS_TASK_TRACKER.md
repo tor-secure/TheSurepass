@@ -797,16 +797,29 @@ Block public access to `README.md`, `*.php`, `package-lock.json`, `package.json`
 
 | Item | Reason pending | Owner / next action |
 |---|---|---|
-| Merge/deploy `Thabsheera-dev` to production | Host/Cloudflare/GSC access and deployment authorization not available | Client/host: merge to `main` or deploy branch; then recheck robots, sitemap, 404, `/about` redirect, headers and assets live |
-| Validate keywords (demand, difficulty, overlap) and finalise keyword-to-page map | Requires keyword tool / Search Console access; worksheet prepared | Client/SEO owner: complete `reports/keyword-validation-worksheet.md` |
-| Build/approve service, about and contact pages | New-page content and architecture need approval; six services currently share `/` | Client: approve page scope/content before build |
-| Replace personal Gmail `formsubmit.co` endpoint, add thank-you state, test submission | Requires client-approved business inbox/server handler and approval to submit test form | Client: provide endpoint/consent approval; then implement and test |
+| Merge/deploy `Thabsheera-dev` to production | Host/Cloudflare/GSC access and deployment authorization not available | Client/host: merge to `main` or deploy branch; then recheck robots, sitemap, 404, `/about/` page, directory redirects, headers and assets live |
+| Validate keywords (demand, difficulty, overlap) and finalise keyword-to-page map | Requires keyword tool / Search Console access; worksheet prepared and updated for all new URLs | Client/SEO owner: complete `reports/keyword-validation-worksheet.md` |
+| Review new page content (about, contact, services) | Pages built locally from existing SurePass site copy to avoid inventing facts; client should confirm accuracy before launch | Client: review and approve content/canonicals/URL structure |
+| Replace personal Gmail `formsubmit.co` endpoint, test live form submission | Thank-you page and `_next` redirect are implemented locally; the destination endpoint still requires a client-approved business inbox/server handler and approval to submit a test form | Client: provide endpoint/consent approval; then implement and test |
 | Search Console verification and sitemap submission | Requires property-owner authorization | Client: confirm GSC access; verify and submit `/sitemap.xml` |
 | Post-deployment Lighthouse/PSI final comparison and CrUX field data / INP | Lab baseline (old live) and local fixed-branch Lighthouse reports are saved; final production runs and field data need deployed URLs and PSI/CrUX access | Client/SEO owner: run PSI/CrUX and final Lighthouse against production after deployment; save to `reports/final/` |
 | Live post-deployment re-crawl and viewport/regression QA | Depends on deployment; local checks were static only | Client/QA: verify live after deployment |
 | External schema validation (Rich Results Test) | Requires browser/online validator against deployed URLs | Client/QA: validate after deployment |
 | Final report, deployment reference and approval sign-off | Depends on deployment and client review | Client/manager: review and sign off |
 | Optional duplicate JS/CSS/icon library cleanup | Deferred by client instruction ("keep libraries, fix SEO only") | Revisit after 19 December if approved |
+
+### 11.3 Added locally in follow-up (17 December 2026)
+
+- Built local `/about/`, `/services/` hub, six service pages (`/services/assessment/`, `/services/counselling/`, `/services/coaching/`, `/services/faculty-connect/`, `/services/motivational-sessions/`, `/services/career-guidance-seminars/`), `/contact/` and a `noindex, follow` `/thank-you/` page.
+- New page copy was drafted from existing SurePass homepage/service/promoter copy already in the repository; no new business facts, pricing or guarantees were invented. Content should be reviewed by the client before launch.
+- Added unique titles/descriptions, Open Graph/Twitter metadata, canonicals, breadcrumb markup and JSON-LD (`AboutPage`, `CollectionPage` + `ItemList`, `ContactPage`, `WebPage`, `Service`, `BreadcrumbList`) on the new pages.
+- Homepage service cards now link to their dedicated service pages; homepage/nav/footer/404 internal links point to the new pages and homepage schema service URLs use the dedicated service URLs.
+- Contact forms on `/` and `/contact/` include FormSubmit `_next` (redirect to `/thank-you/`), `_subject` and `_honey` fields, plus existing labels, autocomplete and Privacy Policy consent notice.
+- Updated `sitemap.xml` to include `/about/`, `/services/` and all six service pages and `/contact/`; `/thank-you/` and `/privacy-policy` handling left out of/unchanged as appropriate (`/thank-you/` is `noindex`; `/privacy-policy` remains listed).
+- Updated `.htaccess`: removed the old `/about` → `/` 301 rule (now a real page) and added a directory trailing-slash 301 rule so `/about` and `/services/...` canonicalise to the slash URLs; file/exposure blocks remain.
+- Fixed footer Norton logo distortion (`height: auto`) found by Lighthouse on new pages.
+- Local QA: all 13 HTML files parse, JSON-LD parses, no duplicate IDs, local static server returned 200 for every new page/asset and a real 404 for unknown paths; local Lighthouse spot checks (`/about/`, `/services/`, `/contact/`) scored 100 accessibility / 100 best practices / 100 SEO. Secret-pattern scan of site source/reports found no live API keys.
+- Updated `reports/keyword-validation-worksheet.md` and `SUREPASS_AUDIT.md` Appendix E to reflect the new URLs and pending content review/validation.
 
 **Blog:** No dedicated SurePass blog exists and no blog work is assigned. Do not publish or build a blog for this domain without approval.
 

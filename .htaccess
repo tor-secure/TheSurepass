@@ -13,11 +13,12 @@ DirectoryIndex index.html
 # Return a real 404 for unknown paths instead of the homepage.
 ErrorDocument 404 /404.html
 
-# Old duplicate homepage URL -> homepage.
+# Enforce trailing slash on directory pages (e.g. /about -> /about/).
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^about/?$ / [R=301,L]
   RewriteRule ^(?:\.git|\.env|reports|docs)(?:/|$) - [F,L]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.+[^/])$ /$1/ [R=301,L]
 </IfModule>
 
 # Browser hardening.
